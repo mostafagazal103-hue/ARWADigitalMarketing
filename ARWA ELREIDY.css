@@ -1,0 +1,106 @@
+:root{
+  --gold:#d4af37;
+  --gold-2:#ffd700;
+  --bg-dark:#0a0a0a;
+  --card-dark:#111;
+  --text-light:#fff;
+  --muted:#cfcfcf;
+  --glass: rgba(212,175,55,0.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family: "Tajawal", "Segoe UI", Roboto, Arial, sans-serif;
+  background:var(--bg-dark);color:var(--text-light);direction:rtl;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+a{color:inherit;text-decoration:none}
+/* Header */
+header{
+  text-align:center;padding:28px 16px 22px;border-bottom:1px solid rgba(255,255,255,0.03);
+  background:linear-gradient(180deg, rgba(0,0,0,0.65), rgba(0,0,0,0.9));
+  position:relative;
+}
+#logo{
+  width:220px;height:220px;object-fit:cover;border-radius:20px;border:3px solid var(--gold);
+  box-shadow:0 8px 30px rgba(0,0,0,0.6);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.2));
+}
+.title{
+  margin-top:10px;font-size:24px;font-weight:800;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.subtitle{color:var(--muted);font-size:14px;margin-top:6px}
+/* controls */
+.controls{
+  display:flex;gap:8px;justify-content:center;padding:12px 16px;
+  flex-wrap:wrap;
+}
+.btn{
+  background:var(--gold);color:#000;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer;
+}
+.btn.secondary{background:transparent;border:1px solid rgba(212,175,55,0.14);color:var(--text-light)}
+.select{
+  background:transparent;border:1px solid rgba(212,175,55,0.12);color:var(--text-light);padding:8px;border-radius:8px;
+}
+
+/* Services grid */
+main{max-width:1200px;margin:18px auto;padding:8px}
+h2.section-title{color:var(--gold);text-align:center;margin:8px 0 18px;font-size:22px}
+.services{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding:8px}
+.card{
+  background:var(--card-dark);border:2px solid rgba(212,175,55,0.06);border-radius:14px;overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,0.7);display:flex;flex-direction:column;min-height:360px;transition:transform .25s
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(0,0,0,0.8)}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card .content{padding:14px;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.card h3{color:var(--gold);margin:8px 0;font-size:18px}
+.card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 14px}
+.card .actions{margin-top:auto;padding-bottom:12px}
+.link-btn{background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#000;padding:10px 16px;border-radius:10px;border:none;cursor:pointer;font-weight:800}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.72);z-index:9999;padding:18px}
+.modal.open{display:flex}
+.modal-card{width:100%;max-width:820px;background:var(--card-dark);border:2px solid var(--gold);padding:22px;border-radius:12px;color:var(--text-light);box-shadow:0 20px 60px rgba(0,0,0,0.8)}
+.modal-card img{width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+.modal-card .title{color:var(--gold);font-size:20px;margin-bottom:8px}
+.modal-card .desc{color:var(--muted);line-height:1.6}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.close-btn{background:var(--gold);color:#000;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+
+/* Testimonials */
+.testimonials{max-width:1100px;margin:28px auto 0;padding:18px}
+.testimonials .wrap{background:var(--card-dark);border:2px solid rgba(212,175,55,0.06);border-radius:12px;padding:20px;text-align:center}
+.testimonials p{color:var(--muted);font-style:italic;margin:0 0 12px}
+.testimonials h4{color:var(--gold);margin:0;font-weight:700}
+
+/* Contact */
+.contact{max-width:900px;margin:26px auto;padding:20px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));border:2px solid rgba(212,175,55,0.06)}
+.contact h3{color:var(--gold);text-align:center;margin:0 0 12px}
+.contact form{display:grid;gap:12px}
+.contact input,.contact textarea{width:100%;padding:12px;border-radius:8px;background:transparent;border:1px solid rgba(212,175,55,0.12);color:var(--text-light)}
+.contact button{background:var(--gold);color:#000;padding:12px;border-radius:8px;border:none;font-weight:800;cursor:pointer}
+
+/* Messages admin (local) */
+.messages-panel{position:fixed;left:18px;top:18px;z-index:11000;background:var(--card-dark);border:2px solid var(--gold);padding:10px;border-radius:10px;max-height:70vh;overflow:auto;display:none}
+.messages-panel.open{display:block}
+.msg-item{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;margin-bottom:8px;color:var(--muted);font-size:13px}
+
+/* Chatbot */
+.bot-toggle{position:fixed;left:18px;bottom:18px;background:var(--gold);color:#000;border-radius:50%;padding:14px 16px;font-size:18px;text-decoration:none;z-index:10010;cursor:pointer}
+.chat-window{position:fixed;left:18px;bottom:86px;width:320px;height:420px;background:var(--card-dark);border:2px solid var(--gold);border-radius:12px;display:none;flex-direction:column;overflow:hidden;z-index:10009}
+.chat-header{background:var(--gold);color:#000;padding:10px;font-weight:800;text-align:center}
+.chat-body{padding:12px;flex:1;overflow:auto;font-size:14px}
+.chat-footer{display:flex;border-top:1px solid rgba(212,175,55,0.06)}
+.chat-footer input{flex:1;padding:10px;border:none;background:transparent;color:var(--text-light)}
+.chat-footer button{background:var(--gold);border:none;padding:10px;cursor:pointer}
+
+/* WhatsApp */
+.whatsapp{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;border-radius:50%;padding:14px 16px;font-size:20px;text-decoration:none;z-index:10011;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+
+/* Light theme */
+body.light{--bg-dark:#fff;--card-dark:#faf7f2;--text-light:#111;--muted:#444;--glass: rgba(212,175,55,0.06)}
+body.light .card{box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+body.light header{background:linear-gradient(180deg, #fff, #fff)}
+/* small */
+@media (max-width:520px){#logo{width:140px;height:140px} .chat-window{width:92%;left:4%;right:4%}}
